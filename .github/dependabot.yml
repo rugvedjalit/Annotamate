@@ -28,6 +28,11 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint supports only TypeScript < 6.1 (8.77.0, Dec 2026); TypeScript 7 fails `npm ci` (#14).
+      # Remove this once typescript-eslint accepts TypeScript 7 and move to it in its own PR.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions used by the workflows
   - package-ecosystem: github-actions
