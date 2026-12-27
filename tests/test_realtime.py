@@ -213,6 +213,7 @@ def test_presence_snapshot_shows_current_images(client, team):
         hello(w2)
         subscribe(w1, team.pid)
         w1.send_json({"type": "presence", "image_id": team.images[1]})
+        collect_until_pong(w1)  # frames of one connection are handled in order: the presence is recorded now
         snap = subscribe(w2, team.pid)
         images = {u["user"]["id"]: u["image_id"] for u in snap["users"]}
         assert images == {team.alice.id: team.images[1], team.bob.id: None}
